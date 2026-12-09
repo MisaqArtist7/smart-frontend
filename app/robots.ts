@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://smart-electric.ir"
-).replace(/\/+$/, "");
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 /**
  * مسیرهایی که نباید توسط موتورهای جستجو (گوگل و...) ایندکس شوند.
@@ -10,13 +12,9 @@ const SITE_URL = (
  */
 const DISALLOWED_PATHS: string[] = [
   "/admin",
-  "/admin/",
   "/profile",
-  "/profile/",
   "/orders",
-  "/orders/",
   "/checkout",
-  "/checkout/",
   "/cart",
   "/login",
   "/register",
@@ -37,6 +35,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }
